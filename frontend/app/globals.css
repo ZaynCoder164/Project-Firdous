@@ -1,0 +1,403 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Hotel brand gold */
+  --gold: #C9A027;
+  --gold-light: #E8C547;
+  --gold-dark: #9C7A1C;
+
+  /* Dark palette — admin dashboard */
+  --dark: #0A0A0A;
+  --dark-2: #111111;
+  --dark-3: #1A1A1A;
+  --dark-4: #222222;
+
+  /* Light palette — homepage (Casa Angelina inspired) */
+  --cream: #F5F0E8;
+  --cream-2: #EDE8DF;
+  --cream-3: #E5DFD4;
+  --charcoal: #2B2B2B;
+  --charcoal-light: #4A4A4A;
+  --charcoal-muted: #7A7A7A;
+  --stone: #A89F8C;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--dark);
+    color: #F5F0E8;
+    font-family: 'Georgia', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+}
+
+@layer utilities {
+  .text-gold { color: var(--gold); }
+  .text-gold-light { color: var(--gold-light); }
+  .bg-gold { background-color: var(--gold); }
+  .border-gold { border-color: var(--gold); }
+  .bg-dark { background-color: var(--dark); }
+  .bg-dark-2 { background-color: var(--dark-2); }
+  .bg-dark-3 { background-color: var(--dark-3); }
+  .bg-dark-4 { background-color: var(--dark-4); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 160, 39, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(201, 160, 39, 0); }
+}
+@keyframes hero-pan {
+  0% { transform: scale(1.05) translateX(0); }
+  50% { transform: scale(1.1) translateX(-1%); }
+  100% { transform: scale(1.05) translateX(0); }
+}
+
+.animate-fadeInUp { animation: fadeInUp 0.8s ease forwards; }
+.animate-fadeInLeft { animation: fadeInLeft 0.8s ease forwards; }
+.animate-fadeInRight { animation: fadeInRight 0.8s ease forwards; }
+.animate-fadeIn { animation: fadeIn 1s ease forwards; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
+.animate-hero-pan { animation: hero-pan 20s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+
+.opacity-anim { opacity: 0; }
+
+.gold-gradient { background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%); }
+.gold-text-gradient {
+  background: linear-gradient(135deg, #C9A027, #E8C547, #C9A027);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 160, 39, 0.15);
+}
+.card-hover { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(201, 160, 39, 0.15);
+}
+.btn-gold {
+  background: linear-gradient(135deg, #C9A027, #E8C547);
+  color: #0A0A0A;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+.btn-gold:hover::before { left: 100%; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,160,39,0.4); }
+.btn-outline-gold {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+.btn-outline-gold:hover {
+  background: var(--gold);
+  color: #0A0A0A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,160,39,0.3);
+}
+.section-divider {
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.room-card-img { transition: transform 0.6s ease; }
+.room-card:hover .room-card-img { transform: scale(1.08); }
+
+/* ═══════════════════════════════════════════════════════
+   FIRDOUS DARK THEME — demo implementation
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --fh-bg:       #0A0506;
+  --fh-bg2:      #140809;
+  --fh-bg3:      #1C0B0D;
+  --fh-bg4:      #240E11;
+  --fh-maroon:   #6B1A1A;
+  --fh-maroon-d: #4A0E14;
+  --fh-maroon-l: #8B2635;
+  --fh-gold:     #D4A017;
+  --fh-gold-b:   #E8B923;
+  --fh-gold-d:   #A67C0A;
+  --fh-amber:    #F0C040;
+  --fh-pale:     #F5E6D3;
+  --fh-cream:    #F8EEE0;
+  --fh-ctext:    #1A0A0A;
+  --fh-cmid:     #8C5A5A;
+  --fh-ease:     cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.firdous-theme {
+  background: var(--fh-bg);
+  color: var(--fh-pale);
+  overflow-x: hidden;
+  cursor: none;
+}
+.firdous-theme a, .firdous-theme button { cursor: none; }
+
+@keyframes fh-hL {
+  from { transform: translateY(115%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes fh-mUp {
+  to { transform: translateY(0); }
+}
+@keyframes fh-scFall {
+  0%        { top: -100%; }
+  55%, 100% { top: 110%; }
+}
+@keyframes fh-gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-18px); }
+}
+@keyframes fh-mScroll {
+  to { transform: translateX(-50%); }
+}
+@keyframes fh-orbit {
+  0%   { transform: translate(0px,   -14px) }
+  25%  { transform: translate(14px,   0px)  }
+  50%  { transform: translate(0px,   14px)  }
+  75%  { transform: translate(-14px,  0px)  }
+  100% { transform: translate(0px,  -14px)  }
+}
+
+/* ── Cursor ── */
+#fh-dot, #fh-ring, #fh-ctxt {
+  position: fixed; pointer-events: none; z-index: 8888; top: 0; left: 0;
+}
+#fh-dot {
+  width: 5px; height: 5px;
+  background: var(--fh-gold-b); border-radius: 50%;
+  transform: translate(-50%,-50%);
+  will-change: transform;
+  box-shadow: 0 0 8px rgba(232,185,35,.6);
+}
+#fh-ring {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(212,160,23,.55);
+  transform: translate(-50%,-50%);
+  will-change: transform;
+  transition: width .4s var(--fh-ease), height .4s var(--fh-ease), opacity .3s, border-color .3s;
+}
+#fh-ctxt {
+  font-family: var(--font-montserrat);
+  font-size: .36rem; font-weight: 300; letter-spacing: .42em; text-transform: uppercase;
+  color: var(--fh-gold-b); white-space: nowrap; opacity: 0;
+  transform: translate(-50%,-50%);
+  transition: opacity .3s;
+}
+.firdous-theme.ch  #fh-ring { width: 60px; height: 60px; border-color: rgba(212,160,23,.85); background: rgba(107,26,26,.15); }
+.firdous-theme.cex #fh-dot  { opacity: 0; }
+.firdous-theme.cex #fh-ring { width: 84px; height: 84px; background: rgba(107,26,26,.12); border-color: rgba(232,185,35,.75); }
+.firdous-theme.cex #fh-ctxt { opacity: 1; }
+
+/* ── Scroll progress bar ── */
+#fh-spbar {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  height: 2px; width: 0;
+  background: linear-gradient(to right, var(--fh-maroon), var(--fh-gold), var(--fh-gold-b));
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(212,160,23,.4);
+}
+
+/* ─── Dark theme inputs (admin, login, register) ─── */
+input, textarea, select {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(201,160,39,0.2) !important;
+  color: #F5F0E8 !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(201,160,39,0.1) !important;
+}
+input::placeholder, textarea::placeholder { color: #666 !important; }
+select option { background: #1A1A1A; color: #F5F0E8; }
+
+/* ─── Light theme overrides (homepage) ─── */
+.light-theme {
+  background-color: var(--cream);
+  color: var(--charcoal);
+}
+.light-theme input,
+.light-theme textarea,
+.light-theme select {
+  background: #FFFFFF !important;
+  border: 1px solid #D4CCC0 !important;
+  color: var(--charcoal) !important;
+  border-radius: 0 !important;
+}
+.light-theme input:focus,
+.light-theme textarea:focus,
+.light-theme select:focus {
+  outline: none !important;
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 3px rgba(201,160,39,0.08) !important;
+}
+.light-theme input::placeholder,
+.light-theme textarea::placeholder { color: var(--stone) !important; }
+
+/* ─── Light theme button styles ─── */
+.btn-light {
+  border: 1px solid var(--charcoal);
+  color: var(--charcoal);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+}
+.btn-light:hover {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+.btn-light-gold {
+  border: 1px solid var(--gold);
+  color: var(--gold-dark);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+}
+.btn-light-gold:hover {
+  background: var(--gold);
+  color: #FFF;
+}
+.btn-filled-dark {
+  background: var(--charcoal);
+  color: var(--cream);
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  transition: all 0.3s ease;
+}
+.btn-filled-dark:hover {
+  background: var(--charcoal-light);
+  transform: translateY(-1px);
+}
+
+/* ─── Light section divider ─── */
+.section-divider-light {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ─── Overline label (small caps style) ─── */
+.overline-label {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+/* ─── Light card ─── */
+.light-card {
+  background: #FFFFFF;
+  border: 1px solid var(--cream-3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.light-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(43, 43, 43, 0.1);
+}
+
+/* ─── Image hover zoom ─── */
+.img-zoom-wrap { overflow: hidden; }
+.img-zoom-wrap img { transition: transform 0.7s ease; }
+.img-zoom-wrap:hover img { transform: scale(1.06); }
+
+/*
+ * hFScroll — infinite horizontal marquee for Accolades strip
+ * Matches Casa Angelina's exact animation (translateX 0 → -51.515%)
+ * Content is doubled so the seamless loop resets invisibly at the midpoint.
+ */
+@keyframes hFScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-51.515%); }
+}
+
+/* accoladeScroll — slower version for mobile accolades */
+@keyframes accoladeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-51.515%); }
+}
+
+/* fadeInLeft — used for nav item entrance animations */
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-fadeInLeft {
+  animation: fadeInLeft 0.55s cubic-bezier(0.16,1,0.3,1) both;
+}
